@@ -1,0 +1,53 @@
+:root { --cyan:#83dce8; --amber:#d7b36a; --ink:#080b0d; }
+* { box-sizing:border-box; }
+body { margin:0; overflow:hidden; background:#050707; color:#edf4f3; font-family:"Chakra Petch",sans-serif; }
+#game { position:fixed; inset:0; }
+#game canvas { display:block; }
+.overlay { position:fixed; inset:0; z-index:20; display:grid; place-items:center; background:radial-gradient(circle at 50% 45%,rgba(20,35,36,.35),rgba(2,4,4,.94)); }
+.overlay.hidden,.hidden { display:none!important; }
+.menu-card { width:min(680px,90vw); text-align:center; }
+.eyebrow { color:var(--cyan); letter-spacing:.28em; font-size:12px; margin:0 0 14px; }
+h1 { margin:0; font-size:clamp(62px,10vw,112px); line-height:.78; letter-spacing:-.07em; text-shadow:0 8px 30px #000; }
+h1 span { color:transparent; -webkit-text-stroke:2px #a5bbc0; font-family:"Special Elite",serif; }
+.subtitle { color:#aab8b8; margin:26px 0 32px; }
+.primary { border:1px solid #8bb1b5; background:rgba(96,143,146,.16); color:#dceeee; padding:15px 30px; font:700 13px "Chakra Petch"; letter-spacing:.16em; cursor:pointer; box-shadow:inset 0 0 30px rgba(120,220,220,.04); }
+.primary:hover { background:rgba(121,192,195,.28); }
+.controls { margin-top:30px; color:#718182; font-size:11px; line-height:2; letter-spacing:.04em; }
+.controls b { color:#bdcaca; }
+
+#hud { position:fixed; inset:0; z-index:10; pointer-events:none; }
+.topbar { height:92px; display:grid; grid-template-columns:1fr 1fr 1fr; align-items:start; padding:22px 28px; background:linear-gradient(rgba(3,7,7,.82),transparent); }
+.topbar>div { display:flex; flex-direction:column; }
+.topbar .center { align-items:center; }
+.topbar .contract { align-items:flex-end; }
+.label { color:#799091; font-size:9px; letter-spacing:.22em; }
+.topbar strong { font-size:13px; margin-top:4px; }
+.sanity-track { width:220px; height:3px; margin-top:9px; background:#263131; }
+#sanityBar { height:100%; width:100%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); transition:.3s; }
+
+#crosshair { position:absolute; left:50%; top:50%; width:5px; height:5px; border:1px solid rgba(220,240,240,.8); border-radius:50%; transform:translate(-50%,-50%); }
+#prompt { position:absolute; left:50%; bottom:23%; transform:translateX(-50%); color:#dff0ef; background:rgba(5,8,8,.75); border-left:2px solid var(--cyan); padding:8px 12px; font-size:12px; opacity:0; transition:.15s; }
+#danger { position:absolute; top:18%; left:50%; transform:translateX(-50%); color:#e36d62; border:1px solid #b84e46; background:rgba(50,8,8,.75); padding:10px 18px; letter-spacing:.12em; font-size:12px; opacity:0; }
+.danger-show { animation:danger 1s infinite; }
+@keyframes danger { 50% { opacity:1 } }
+.bottom-left { position:absolute; left:28px; bottom:24px; }
+.tool-name { font-size:13px; letter-spacing:.12em; }
+.tool-name span { color:var(--cyan); margin-right:8px; }
+#toolStatus { color:#839393; margin:5px 0 0 24px; font-size:10px; }
+.evidence-panel { position:absolute; right:28px; bottom:24px; width:220px; pointer-events:auto; }
+.panel-title { color:#91a5a5; font-size:9px; letter-spacing:.16em; margin-bottom:8px; }
+#evidenceList { display:flex; flex-direction:column; gap:5px; }
+.evidence { background:rgba(7,12,12,.78); border-left:2px solid #3d4a4a; color:#687776; padding:7px 9px; font-size:10px; letter-spacing:.08em; }
+.evidence.found { color:#c8d6d5; border-color:var(--cyan); }
+#guess { width:100%; margin-top:8px; border:1px solid #6b8586; background:rgba(7,12,12,.9); color:#aebebe; padding:9px; font:600 10px "Chakra Petch"; letter-spacing:.12em; cursor:pointer; }
+#guess:enabled { color:white; border-color:var(--cyan); }
+
+.journal-card { position:relative; width:min(760px,92vw); max-height:80vh; overflow:auto; background:rgba(7,11,11,.96); border:1px solid #4c6263; padding:34px; }
+.journal-card h2,.result-card h2 { font-family:"Special Elite",serif; font-size:38px; margin:8px 0 24px; }
+.close { position:absolute; right:18px; top:12px; border:0; background:none; color:#9bacab; font-size:30px; cursor:pointer; }
+.entity-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.entity { padding:14px; border:1px solid #293838; background:#0b1111; color:#aababa; cursor:pointer; text-align:left; }
+.entity:hover { border-color:var(--cyan); }
+.entity strong { display:block; color:#edf5f4; margin-bottom:5px; }
+.entity small { color:#718383; }
+.result-card { width:min(500px,86vw); text-align:center; background:rgba(7,11,11,.96); border:1px solid #4c6263; padding:42px; }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>" />
+  <title>Phantom Signal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="menu" class="overlay">
+    <div class="menu-card">
+      <p class="eyebrow">INVESTIGACIÓN PARANORMAL</p>
+      <h1>PHANTOM<br><span>SIGNAL</span></h1>
+      <p class="subtitle">Encuentra las pruebas antes de que la entidad te encuentre.</p>
+      <button id="start" class="primary">INICIAR CONTRATO</button>
+      <div class="controls">
+        <b>WASD</b> mover &nbsp; <b>MOUSE</b> mirar &nbsp; <b>F</b> linterna<br>
+        <b>1</b> EMF &nbsp; <b>2</b> cámara &nbsp; <b>3</b> radio &nbsp; <b>4</b> luz UV &nbsp; <b>J</b> diario
+      </div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <div>
+        <span class="label">UBICACIÓN</span>
+        <strong id="roomName">Vestíbulo</strong>
+      </div>
+      <div class="center">
+        <span class="label">SANEAMIENTO</span>
+        <div class="sanity-track"><div id="sanityBar"></div></div>
+      </div>
+      <div class="contract">
+        <span class="label">CONTRATO</span>
+        <strong id="contractName">Residencia N.º 7</strong>
+      </div>
+    </div>
+
+    <div id="crosshair"></div>
+    <div id="prompt"></div>
+    <div id="danger">¡MOVIMIENTO DETECTADO!</div>
+
+    <div class="bottom-left">
+      <div class="tool-name"><span id="toolIcon">◉</span> <b id="toolName">VACÍO</b></div>
+      <div id="toolStatus">Selecciona una herramienta</div>
+    </div>
+
+    <div class="evidence-panel">
+      <div class="panel-title">PRUEBAS RECOPILADAS</div>
+      <div id="evidenceList"></div>
+      <button id="guess" disabled>IDENTIFICAR ENTIDAD</button>
+    </div>
+  </div>
+
+  <div id="journal" class="overlay hidden">
+    <div class="journal-card">
+      <button class="close" id="closeJournal">×</button>
+      <p class="eyebrow">REGISTRO ESPECTRAL</p>
+      <h2>CLASIFICAR ENTIDAD</h2>
+      <div id="entities" class="entity-grid"></div>
+    </div>
+  </div>
+
+  <div id="result" class="overlay hidden">
+    <div class="result-card">
+      <p class="eyebrow" id="resultEyebrow">CONTRATO FINALIZADO</p>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <button id="restart" class="primary">NUEVO CONTRATO</button>
+    </div>
+  </div>
+</body>
+<script type="importmap">
+  {"imports":{"three":"./vendor/three.module.js"}}
+</script>
+<script type="module" src="game.js"></script>
+</html>
